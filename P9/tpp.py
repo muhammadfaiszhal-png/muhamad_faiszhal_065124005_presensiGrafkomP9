@@ -1,0 +1,43 @@
+from ursina import *
+
+app = Ursina()
+
+DirectionalLight()
+
+AmbientLight(
+    color = color.rgba(100, 100, 100, 0.5)
+)
+
+ground = Entity(
+    model = 'plane',
+    texture = 'white_cube',
+    texture_scale = (30, 30),
+    color = color.gray,
+    collider = 'box'
+)
+
+player = Entity(
+    model = 'sphere',
+    color = color.red,
+    scale = 2,
+    position = (0, 1, 0),
+    collider = 'sphere'
+)
+
+camera.parent = player
+camera.position = (0, 10, -20)
+camera.rotation_x = 30
+
+def update():
+    speed = 5 * time.dt
+
+    if held_keys['w']:
+        player.z -= speed
+    if held_keys['s']:
+        player.z += speed
+    if held_keys['a']:
+        player.x -= speed
+    if held_keys['d']:
+        player.x += speed
+
+app.run()
